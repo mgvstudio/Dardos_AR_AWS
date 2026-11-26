@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1823">
+<link rel="preload" href="AWS/aws-fonts/AmazonEmberDisplay_Bd.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="AWS/logo-white.png">
+<title>Dardos RA · AWS</title>
+<style>
+  @font-face{font-family:'Amazon Ember';src:url('AWS/aws-fonts/AmazonEmberDisplay_Rg.ttf') format('truetype');font-weight:100 500;font-style:normal;font-display:swap}
+  @font-face{font-family:'Amazon Ember';src:url('AWS/aws-fonts/AmazonEmberDisplay_RgIt.ttf') format('truetype');font-weight:100 500;font-style:italic;font-display:swap}
+  @font-face{font-family:'Amazon Ember';src:url('AWS/aws-fonts/AmazonEmberDisplay_Bd.ttf') format('truetype');font-weight:600 900;font-style:normal;font-display:swap}
+  @font-face{font-family:'Amazon Ember';src:url('AWS/aws-fonts/AmazonEmberDisplay_BdIt.ttf') format('truetype');font-weight:600 900;font-style:italic;font-display:swap}
+  :root{--bg:#0f1823;--surface:#232f3e;--surface2:#2e3b4e;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.28);
+    --txt:#ffffff;--txt2:#d5dbdb;--mut:#aab7b8;--ink:#ff9900;--ink2:#ec7211;--accent:#ff9900;--sand:#ffd08a;--blue:#00a1c9;
+    --font:'Amazon Ember','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:var(--font);overflow:hidden}
+  #scene{position:fixed;inset:0;display:block;touch-action:none}
+  #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;z-index:5;
+    background:
+      radial-gradient(1200px 600px at 110% -10%,rgba(255,153,0,.22),transparent 60%),
+      radial-gradient(900px 500px at -10% 110%,rgba(0,161,201,.16),transparent 60%),
+      radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.2px) 0 0/28px 28px,
+      linear-gradient(160deg,#0f1823 0%,#161e2d 55%,#232f3e 100%)}
+  #menu[hidden]{display:none}
+  .card{max-width:460px;width:100%;text-align:center}
+  .logo{display:block;width:120px;margin:0 auto 10px}
+  .eyebrow{color:var(--sand);font-size:14px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  h1{font-size:clamp(40px,11vw,64px);margin:0;font-weight:700;color:var(--txt);line-height:1.05;letter-spacing:.5px}
+  h1 span{color:var(--accent)}
+  .smile{display:block;width:150px;height:18px;margin:6px auto 0}
+  .sub{color:var(--txt2);margin:10px 0 24px;font-size:15px}
+  .btn{display:block;width:100%;padding:16px;margin:10px 0;border-radius:12px;border:1px solid var(--ink);background:var(--ink);
+    color:#16191f;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .08s,background .15s}
+  .btn:hover{background:var(--ink2);border-color:var(--ink2)} .btn:active{transform:scale(.97)}
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .btn.ghost{background:var(--surface);border-color:var(--line2);color:var(--txt)}
+  .btn.ghost:hover{background:var(--surface2)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .btn[hidden]{display:none}
+  .status{min-height:20px;font-size:13px;color:var(--mut)}
+  .how{margin-top:20px;text-align:left;font-size:14px;line-height:1.5;color:var(--txt2);background:rgba(35,47,62,.85);
+    border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .how b{color:var(--sand)}
+  .how p{margin:6px 0}
+  .how kbd{font:700 12px var(--font);background:var(--surface2);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;color:var(--txt)}
+  .best{margin-top:14px;font-weight:700;color:var(--sand);min-height:20px}
+  #top{margin-top:10px;background:rgba(35,47,62,.85);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:left}
+  #top[hidden]{display:none}
+  #top h2{margin:0 0 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  #top ol{margin:0;padding-left:22px;font-size:15px;color:var(--txt2)}
+  #top li{padding:2px 0}
+  #top li b{color:var(--txt);display:inline-block;min-width:60px}
+  #top li span{color:var(--mut);font-size:13px}
+  #overlay{position:fixed;inset:0;pointer-events:none;z-index:4;display:none}
+  #overlay.on{display:block}
+  #btnRestart{pointer-events:auto;position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--ink);background:var(--ink);color:#16191f;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .tr{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px}
+  .tr button{pointer-events:auto;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(35,47,62,.88);
+    color:var(--txt);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="menu">
+  <div class="card">
+    <img class="logo" src="AWS/logo-white.png" alt="AWS">
+    <div class="eyebrow">Amazon Web Services</div>
+    <h1>Dardos <span>RA</span></h1>
+    <svg class="smile" viewBox="0 0 150 18" aria-hidden="true"><path d="M4 4 Q75 26 140 4" fill="none" stroke="#ff9900" stroke-width="4" stroke-linecap="round"/><path d="M132 1 L146 3 L140 15 Z" fill="#ff9900"/></svg>
+    <p class="sub">Lanza dardos en realidad aumentada. 5 rondas, 3 dardos por ronda.</p>
+    <button class="btn" id="btnAR">Jugar en lentes RA</button>
+    <button class="btn" id="btnVR" hidden>Jugar en visor (VR)</button>
+    <button class="btn ghost" id="btnScreen">Jugar en pantalla</button>
+    <div class="status" id="arStatus">Revisando realidad aumentada…</div>
+    <div class="best" id="best"></div>
+    <div id="top" hidden><h2>Mejores partidas</h2><ol></ol></div>
+    <div class="how">
+      <p><b>Lentes:</b> párate donde quieras jugar y toca el botón <b>COMENZAR</b> que aparece frente a ti (con el dedo o pellizcándolo). La diana y la mesa se acomodan solas.</p>
+      <p><b>Agarrar:</b> junto a ti aparece un banco con 3 dardos. Acerca la mano (o apunta a uno) y pellizca o aprieta el gatillo para tomarlo.</p>
+      <p><b>Lanzar:</b> puedes llevar el brazo hacia atrás para tomar impulso; avienta y suelta. El dardo sale hacia donde lo mandes, en cualquier dirección. Si lo sueltas quieto, vuelve a la mesa.</p>
+      <p><b>Reiniciar:</b> botón <b>↻ Reiniciar</b> arriba a la izquierda, o en los lentes el botón <b>REINICIAR</b> en la orilla de la mesa (tócalo o pellízcalo).</p>
+      <p><b>Volver a acomodar:</b> botón lateral (grip) lejos de los dardos.</p>
+      <p><b>Pantalla:</b> toma un dardo del banco, llévalo a donde quieres pegar (la mira) y suéltalo moviéndolo hacia arriba. Puedes jalarlo hacia atrás antes. Si lo sueltas quieto, vuelve a la mesa.</p>
+      <p><b>Bonos:</b> 100+ en una ronda es <b>TON</b>, 3 dardos en el centro es <b>HAT TRICK</b> y 180 es el máximo.</p>
+      <p><b>Teclado:</b> <kbd>Enter</kbd> jugar · <kbd>R</kbd> reiniciar · <kbd>M</kbd> silenciar · <kbd>Esc</kbd> menú.</p>
+    </div>
+  </div>
+</div>
+<div id="err" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:9;padding:10px 14px;border-radius:10px;background:rgba(160,20,20,.92);color:#fff;font:13px system-ui;pointer-events:none"></div>
+<div id="overlay"><button id="btnRestart">↻ Reiniciar</button><div class="tr"><button id="btnMute" aria-label="Silenciar">🔊</button><button id="btnExit">Salir</button></div></div>
+<script type="module" src="js/juego.js?v=41"></script>
+</body>
+</html>
