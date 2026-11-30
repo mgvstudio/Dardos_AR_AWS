@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- diana -->
+  <circle cx="28" cy="36" r="26" fill="#232f3e"/>
+  <circle cx="28" cy="36" r="22" fill="#ff9900"/>
+  <circle cx="28" cy="36" r="17" fill="#ffffff"/>
+  <circle cx="28" cy="36" r="12" fill="#ff9900"/>
+  <circle cx="28" cy="36" r="7" fill="#ffffff"/>
+  <circle cx="28" cy="36" r="3.5" fill="#d6242b"/>
+  <!-- dardo clavado en el centro -->
+  <line x1="28" y1="36" x2="50" y2="14" stroke="#232f3e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="28" y1="36" x2="50" y2="14" stroke="#d5dbdb" stroke-width="2" stroke-linecap="round"/>
+  <path d="M47 17 L46 5 L52 10 Z" fill="#ff9900" stroke="#232f3e" stroke-width="1"/>
+  <path d="M47 17 L59 18 L54 12 Z" fill="#ff9900" stroke="#232f3e" stroke-width="1"/>
+</svg>
